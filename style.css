@@ -63,3 +63,10 @@ h2{font-size:32px;padding-bottom:18px}.actions{gap:11px 16px}.authors{font-size:
 @media(max-width:380px){nav{gap:12px;font-size:13px}.bio .status{font-size:14px}.brand{font-size:15px}.actions{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 article h3{text-wrap:balance}
+.pub-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 15px;padding-bottom:22px}
+.pub-heading h2{padding:0}
+.pub-heading a{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:15px;font-weight:550}
+.pub-heading a:hover{text-decoration:underline;text-underline-offset:4px}
+.pub-heading svg{width:14px}
+#harness .venue{font-weight:400}
+@media(max-width:480px){.pub-heading a{font-size:13px}.pub-heading h2{font-size:29px}}

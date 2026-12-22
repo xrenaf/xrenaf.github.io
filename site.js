@@ -7,9 +7,13 @@ for(const article of document.querySelectorAll('article')){
   button.onclick=()=>{
     const authors=article.querySelector('.authors').textContent.split(', ');
     const venue=article.querySelector('.venue').firstChild.textContent.trim();
-    const year=venue.slice(-4);
+    const {year:reviewYear,arxiv}=article.dataset;
+    const year=reviewYear||venue.slice(-4);
     const key=authors[0].split(' ').pop().toLowerCase()+year+article.id;
-    pre.textContent='@inproceedings{'+key+',\n  title = {{'+title+'}},\n  author = {'+authors.join(' and ')+'},\n  booktitle = {'+venue.slice(0,-5)+'},\n  year = {'+year+'},\n  url = {'+article.querySelector("h3 a").href+'}\n}';
+    const type=arxiv||reviewYear?'misc':'inproceedings';
+    const source=arxiv?'eprint = {'+arxiv+'},\n  archivePrefix = {arXiv}':
+      reviewYear?'note = {Under review}':'booktitle = {'+venue.slice(0,-5)+'}';
+    pre.textContent='@'+type+'{'+key+',\n  title = {{'+title+'}},\n  author = {'+authors.join(' and ')+'},\n  '+source+',\n  year = {'+year+'},\n  url = {'+article.querySelector("h3 a").href+'}\n}';
     copy.textContent='Copy citation';
     modal.showModal();
   };
